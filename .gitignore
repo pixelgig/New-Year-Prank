@@ -9,3 +9,7 @@ app/build/
 .externalNativeBuild
 .cxx
 .freebuff/
+*.jks
+*.keystore
+worker/dist/
+.kotlin/

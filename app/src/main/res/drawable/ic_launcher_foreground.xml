@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Central golden starburst -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M54,22 L59,45 L82,50 L59,55 L54,78 L49,55 L26,50 L49,45 Z" />
+    <!-- Diagonal rays -->
+    <path
+        android:fillColor="#FDE047"
+        android:pathData="M36,32 L51,47 L47,51 L32,36 Z" />
+    <path
+        android:fillColor="#FDE047"
+        android:pathData="M72,32 L57,47 L61,51 L76,36 Z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M36,68 L51,53 L47,49 L32,64 Z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M72,68 L57,53 L61,49 L76,64 Z" />
+    <!-- Small sparkles -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M28,28 L30,33 L35,35 L30,37 L28,42 L26,37 L21,35 L26,33 Z" />
+    <path
+        android:fillColor="#FB7185"
+        android:pathData="M80,26 L82,30 L86,32 L82,34 L80,38 L78,34 L74,32 L78,30 Z" />
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M78,72 L79.5,75.5 L83,77 L79.5,78.5 L78,82 L76.5,78.5 L73,77 L76.5,75.5 Z" />
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M30,74 L31.5,77.5 L35,79 L31.5,80.5 L30,84 L28.5,80.5 L25,79 L28.5,77.5 Z" />
+    <!-- Inner bright core -->
+    <path
+        android:fillColor="#FEF9C3"
+        android:pathData="M54,43 A7,7 0 1,1 53.9,43 Z" />
+</vector>

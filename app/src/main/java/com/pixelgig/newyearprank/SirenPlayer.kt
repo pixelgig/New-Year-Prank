@@ -10,48 +10,55 @@ class SirenPlayer(private val context: Context) {
     private var mediaPlayer: MediaPlayer? = null
     private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
 
-    fun startLoopingAtMaxVolume() {
-        try {
-            val maxVol = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
-            audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, maxVol, 0)
-        } catch (_: Exception) {}
+    fun startLoopingAtMaxVolume(useAlarmStream: Boolean = true, forceMaxVolume: Boolean = true) {
+        if (forceMaxVolume || mediaPlayer?.isPlaying != true) {
+            maxStreamVolume(AudioManager.STREAM_MUSIC)
+            if (useAlarmStream) {
+                maxStreamVolume(AudioManager.STREAM_ALARM)
+            }
+        }
 
         if (mediaPlayer?.isPlaying == true) return
 
         stop()
 
+        val attributes = AudioAttributes.Builder()
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .setUsage(if (useAlarmStream) AudioAttributes.USAGE_ALARM else AudioAttributes.USAGE_MEDIA)
+            .build()
+
         val resId = context.resources.getIdentifier("alert_siren", "raw", context.packageName)
         mediaPlayer = try {
+            val player = MediaPlayer()
+            player.setAudioAttributes(attributes)
+
             if (resId != 0) {
-                MediaPlayer.create(context, resId)?.apply {
-                    setAudioAttributes(
-                        AudioAttributes.Builder()
-                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                            .setUsage(AudioAttributes.USAGE_MEDIA)
-                            .build()
-                    )
-                    isLooping = true
-                    start()
+                val afd = context.resources.openRawResourceFd(resId)
+                try {
+                    player.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                } finally {
+                    afd.close()
                 }
             } else {
                 val fallbackUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
                     ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
-                MediaPlayer().apply {
-                    setDataSource(context, fallbackUri)
-                    setAudioAttributes(
-                        AudioAttributes.Builder()
-                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                            .setUsage(AudioAttributes.USAGE_ALARM)
-                            .build()
-                    )
-                    isLooping = true
-                    prepare()
-                    start()
-                }
+                player.setDataSource(context, fallbackUri)
             }
+
+            player.isLooping = true
+            player.prepare()
+            player.start()
+            player
         } catch (_: Exception) {
             null
         }
+    }
+
+    private fun maxStreamVolume(streamType: Int) {
+        try {
+            val maxVol = audioManager.getStreamMaxVolume(streamType)
+            audioManager.setStreamVolume(streamType, maxVol, 0)
+        } catch (_: Exception) {}
     }
 
     fun stop() {
